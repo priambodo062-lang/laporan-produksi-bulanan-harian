@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Produksi Harian</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">LPH</div>
+      <div><strong>Laporan</strong><span>Produksi Harian</span></div>
+    </div>
+    <nav>
+      <button class="nav-item active" type="button"><span>▦</span> Dashboard</button>
+      <button class="nav-item" type="button" onclick="document.querySelector('#tanggal').focus()"><span>＋</span> Input Laporan</button>
+      <button class="nav-item" type="button" onclick="document.querySelector('#history').scrollIntoView()"><span>▤</span> Riwayat Laporan</button>
+    </nav>
+    <div class="tips">
+      <b>TIPS</b>
+      <p>Catat laporan setiap selesai shift untuk menjaga data produksi tetap akurat.</p>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1>Dashboard Produksi</h1>
+        <p>Pantau pencapaian produksi harian secara ringkas dan terukur.</p>
+      </div>
+      <div class="today"><span>HARI INI</span><strong id="today"></strong></div>
+    </header>
+
+    <section class="cards" id="cards"></section>
+
+    <section class="content">
+      <form class="form-card" id="report-form">
+        <h2>Input Laporan</h2>
+        <p class="subtitle">Masukkan data produksi per shift atau per hari.</p>
+        <div class="fields">
+          <label>Tanggal<input id="tanggal" type="date" required></label>
+          <label>Operator<input id="operator" required></label>
+          <label>Target Produksi<input id="target" type="number" min="0" step="0.01" required></label>
+          <label>Hasil Produksi<input id="hasil" type="number" min="0" step="0.01" required></label>
+          <label>Produk Reject<input id="reject" type="number" min="0" step="0.01" value="0"></label>
+          <label>Mesin<input id="mesin" required></label>
+          <label>Jam Produksi<input id="jam" type="number" min="0" step="0.01" required></label>
+          <div class="target-preview">
+            <b>PENCAPAIAN TARGET</b>
+            <strong id="preview">0%</strong>
+            <span id="preview-detail">Isi target dan hasil produksi</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="reset" class="secondary">Bersihkan</button>
+          <button type="submit" class="primary" id="save-button">Simpan Laporan</button>
+        </div>
+      </form>
+
+      <aside class="insight">
+        <h2>Ringkasan Kinerja</h2>
+        <p>Indikator utama dari seluruh laporan tersimpan.</p>
+        <div class="metric"><span>Produk baik</span><b id="good">0 unit</b></div>
+        <div class="metric"><span>Rasio reject</span><b id="reject-rate">0.0%</b></div>
+        <div class="metric"><span>Total jam produksi</span><b id="hours">0 jam</b></div>
+        <hr>
+        <div id="performance">Belum ada data produksi.<br>Tambahkan laporan pertama melalui formulir di sebelah kiri.</div>
+      </aside>
+    </section>
+
+    <section class="history" id="history">
+      <div class="history-head">
+        <div><h2>Riwayat Laporan</h2><p>Klik salah satu baris untuk mengedit laporan.</p></div>
+        <div class="history-actions">
+          <button class="secondary" type="button" id="export">Export CSV</button>
+          <button class="danger" type="button" id="delete">Hapus Terpilih</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Tanggal</th><th>Operator</th><th>Mesin</th><th>Target</th><th>Hasil</th><th>Reject</th><th>Jam</th><th>Pencapaian</th></tr></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div class="status" id="status">Siap menerima laporan produksi baru</div>
+  <script src="app.js"></script>
+</body>
+</html>
