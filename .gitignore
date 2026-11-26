@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+laporan_produksi.db
+current_app.png

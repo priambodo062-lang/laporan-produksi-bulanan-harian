@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Laporan Produksi Harian
+Comment=Dashboard laporan produksi harian
+Exec=/home/ubuntu/iseng/run.sh
+Path=/home/ubuntu/iseng
+Terminal=false
+Type=Application
+Categories=Office;Utility;
